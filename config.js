@@ -78,11 +78,11 @@ window.SITE_CONFIG = {
      ========================================================== */
   paperLinks: {
     "Industri Pertanian dan Makanan": "https://drive.google.com/drive/folders/1lnFKGpiDTxlNaUvBaC4lOexJvVnGKxMa?usp=sharing",
-    "Keusahawanan dan Pemasaran Produk Pertanian": "",
+    "Keusahawanan dan Pemasaran Produk Pertanian": "https://drive.google.com/drive/folders/1n0oKe5Z9TaSo4CveoS9k2KQp59K_kANh?usp=sharing",
     "Biologi I": "https://drive.google.com/drive/folders/155oI05C5y_dy6jFHi_BSoimzjsYDlyXr?usp=sharing",
     "Biologi II": "",
     "Kimia I": "https://drive.google.com/drive/folders/12SgQ87PiHJTtFgM5aw7_8stuQ8BGjUQh?usp=drive_link",
-    "Kimia II": "",
+    "Kimia II": "https://drive.google.com/drive/folders/1k5g6lXe2Z2Zj7_3AZjG_PI0UXU2jyuik?usp=sharing",
     "Matematik I": "https://drive.google.com/drive/folders/1ZXyStT6AHEd3XNCm1Zm7mSTSIk3S8fzp",
     "Matematik II": "",
     "Fizik I": "https://drive.google.com/drive/folders/1c-nPkZefbqzRqV8oml3ozhkeeJX8VpCm?usp=drive_link",
