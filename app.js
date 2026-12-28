@@ -237,7 +237,7 @@
     return manifest.notes.filter(function (n) { return n.subject === subject && n.file === file; })[0];
   }
 
-  /* ---------------- "Talk to us" (private academic help / idea box) ---------------- */
+  /* ---------------- "Ask" page (academic help form) ---------------- */
   function voiceEnabled() {
     return !!(CFG.voice && CFG.voice.enabled !== false && CFG.voice.formEndpoints);
   }
@@ -245,7 +245,7 @@
     return (CFG.voice && CFG.voice[kind]) || {};
   }
   function voiceKindKnown(kind) {
-    return kind === "academic" || kind === "idea";
+    return kind === "academic";
   }
 
   /* ---------------- markdown (untrusted -> sanitized) ---------------- */
@@ -737,34 +737,11 @@
     });
   }
 
-  /* ---------------- "Talk to us" view (private form -> Formspree) ---------------- */
+  /* ---------------- "Ask" view (form -> Formspree) ---------------- */
   function voicePageHtml(kind) {
     if (!voiceEnabled()) return notFoundHtml();
-    if (!kind) return voiceLandingHtml();
-    if (!voiceKindKnown(kind)) return notFoundHtml();
-    return voiceFormHtml(kind);
-  }
-
-  function voiceEntryCard(kind) {
-    var c = voiceCopy(kind);
-    return '<a class="card" href="' + href("voice", kind) + '">' +
-      '<span class="card-title">' + esc(pick(c.cardTitle)) + "</span>" +
-      '<span class="card-sub">' + esc(pick(c.cardDesc)) + "</span>" +
-      '<span class="card-foot"><span class="mono-label">' + esc(pick(c.cardCta)) + "</span>" + ICONS.arrow + "</span>" +
-    "</a>";
-  }
-
-  function voiceLandingHtml() {
-    var v = CFG.voice;
-    return sectionPaper(
-      crumbsHtml([{ label: t("home"), href: "#/" }, { label: pick(v.navLabel) }]) +
-      '<div class="page-head">' +
-        '<h1 class="page-title page-title--sans">' + esc(pick(v.introHeading)) + "</h1>" +
-        (pick(v.introText) ? '<p class="page-sub">' + esc(pick(v.introText)) + "</p>" : "") +
-      "</div>" +
-      '<div class="callout">' + esc(pick(v.confidentialNote)) + "</div>" +
-      '<div class="card-grid voice-cards">' + voiceEntryCard("academic") + voiceEntryCard("idea") + "</div>"
-    );
+    if (kind && !voiceKindKnown(kind)) return notFoundHtml();
+    return voiceFormHtml("academic");
   }
 
   function voiceFormHtml(kind) {
@@ -773,8 +750,7 @@
     var endpoint = v.formEndpoints[kind];
     var crumbs = crumbsHtml([
       { label: t("home"), href: "#/" },
-      { label: pick(v.navLabel), href: href("voice") },
-      { label: pick(c.cardTitle) }
+      { label: pick(v.navLabel) }
     ]);
     if (!endpoint) {
       // Owner hasn't set this endpoint in config.js yet — fail gracefully
@@ -792,7 +768,7 @@
           "</select>" +
         "</div>"
       : "";
-    var mailSubject = "Nova — " + (kind === "academic" ? "Academic help" : "General vent");
+    var mailSubject = "Nova — Academic help";
     return sectionPaper(
       crumbs +
       '<div class="page-head">' +
@@ -814,7 +790,7 @@
         "</div>" +
         '<div class="page-actions">' +
           '<button type="submit" class="pill pill--acid">' + esc(pick(v.submitLabel)) + "</button>" +
-          '<a class="pill pill--outline" href="' + href("voice") + '">' + esc(t("back")) + "</a>" +
+          '<a class="pill pill--outline" href="#/">' + esc(t("home")) + "</a>" +
         "</div>" +
       "</form>"
     );
@@ -945,7 +921,7 @@
         var kind = parts[0];
         if (!kind) return voiceEnabled() ? pick(CFG.voice.navLabel) : t("notFoundTitle");
         if (!voiceKindKnown(kind)) return t("notFoundTitle");
-        return pick(voiceCopy(kind).cardTitle) || pick(CFG.voice.navLabel);
+        return pick(CFG.voice.navLabel);
       }
       case "search": {
         var query = parts.join("/");

@@ -288,8 +288,7 @@ h1, h2, h3, h4, h5, h6 { color: var(--heading); font-weight: 600; }
 .voice-banner-cta { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--heading); }
 .voice-banner-cta svg { width: 16px; height: 16px; }
 
-/* == "Talk to us" entry cards + confidentiality callout ==================== */
-.voice-cards { max-width: 760px; }
+/* == "Ask" page confidentiality callout ==================== */
 .callout {
   background: var(--brand-softer);
   border: 3px solid var(--brand-soft);

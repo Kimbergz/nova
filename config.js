@@ -113,7 +113,7 @@ window.SITE_CONFIG = {
   },
 
   /* ==========================================================
-     "Talk to us" — private message box (academic help / idea box)
+     "Ask" page — academic help form
 
      THIS WHOLE SECTION IS YOURS. Every line of text below is a
      first-draft placeholder — rewrite it in your own words before
@@ -124,8 +124,8 @@ window.SITE_CONFIG = {
                           (nav link + homepage banner both disappear)
                           without deleting any of this.
      - formEndpoints ... where submissions actually go. These come
-                          from your Formspree account (formspree.io) —
-                          one form per lane. Do not share these
+                          from your Formspree account (formspree.io).
+                          Do not share these
                           URLs publicly beyond what's already on this
                           public site; they only accept submissions,
                           they don't expose what's been sent.
@@ -138,76 +138,43 @@ window.SITE_CONFIG = {
     enabled: true,
 
     formEndpoints: {
-      academic: "https://formspree.io/f/xnparozk",
-      // Reusing the old "vent" Formspree form for the idea box for now —
-      // same inbox, just relabelled below. Create a separate form at
-      // formspree.io and swap the URL here if you'd rather keep them apart.
-      idea: "https://formspree.io/f/xdenjpln"
+      academic: "https://formspree.io/f/xnparozk"
     },
 
-    navLabel: { en: "Talk", ms: "Bicara" },
+    navLabel: { en: "Ask", ms: "Tanya" },
 
-    bannerKicker: { en: "AN OPEN DOOR", ms: "PINTU TERBUKA" },
-    bannerHeading: { en: "Got something on your mind?", ms: "Ada sesuatu di fikiran anda?" },
+    bannerKicker: { en: "ACADEMIC HELP", ms: "BANTUAN AKADEMIK" },
+    bannerHeading: { en: "Stuck on a topic?", ms: "Tak faham sesuatu topik?" },
     bannerText: {
-      en: "A topic you're stuck on, or just a rough week — this is a direct, private line to tell me. Anonymous if you want.",
-      ms: "Topik yang anda tak faham, atau minggu yang sukar — ini talian terus dan peribadi untuk beritahu saya. Tanpa nama jika anda mahu."
+      en: "Tell us the subject and topic, and we'll help you get an explanation.",
+      ms: "Beritahu kami subjek dan topiknya, dan kami akan bantu anda dapatkan penjelasan."
     },
-    bannerCta: { en: "Tell me", ms: "Beritahu saya" },
+    bannerCta: { en: "Ask for help", ms: "Minta bantuan" },
 
-    introHeading: { en: "What's going on?", ms: "Apa yang berlaku?" },
-    introText: { en: "Pick whichever fits — there's no wrong door.", ms: "Pilih mana-mana yang sesuai — tiada pintu yang salah." },
     confidentialNote: {
-      en: "This goes straight to me. No one else — not other students, not the college — sees what you write here, and it's never posted anywhere on the site. Leaving your name is entirely optional.",
-      ms: "Ini terus sampai kepada saya sahaja. Tiada orang lain — bukan pelajar lain, bukan pihak kolej — akan melihat apa yang anda tulis di sini, dan ia tidak akan disiarkan di mana-mana di laman ini. Memberikan nama anda adalah pilihan sepenuhnya."
+      en: "Your question is not posted on Nova. Only the people helping with it will see it.",
+      ms: "Soalan anda tidak akan disiarkan di Nova. Hanya mereka yang membantu akan melihatnya."
     },
 
     academic: {
-      cardTitle: { en: "Academic help", ms: "Bantuan akademik" },
-      cardDesc: {
-        en: "Stuck on a topic, too shy to ask in class, missing notes — anything study-related.",
-        ms: "Tak faham sesuatu topik, malu nak tanya dalam kelas, nota tak lengkap — apa-apa berkaitan pelajaran."
-      },
-      cardCta: { en: "Tell me", ms: "Beritahu saya" },
-      formHeading: { en: "Academic help", ms: "Bantuan akademik" },
+      formHeading: { en: "Ask for academic help", ms: "Minta bantuan akademik" },
       formIntro: {
-        en: "Tell me what's tripping you up. Too shy to ask in class, or can't catch a lecturer during their hours? Drop it here and I'll get the explanation and ask on your behalf. If it's about one subject, pick it below — otherwise leave it general.",
-        ms: "Beritahu saya apa yang menyusahkan anda. Malu nak tanya dalam kelas, atau tak sempat jumpa pensyarah? Letakkan di sini dan saya akan dapatkan penjelasan serta tanya bagi pihak anda. Jika ia berkaitan satu subjek, pilih di bawah — jika tidak, biarkan sebagai umum."
+        en: "Choose the subject and tell us which part you don't understand. You can also tell us if notes are missing.",
+        ms: "Pilih subjek dan beritahu kami bahagian mana yang anda tak faham. Anda juga boleh beritahu jika ada nota yang tiada."
       },
       subjectLabel: { en: "Subject (optional)", ms: "Subjek (pilihan)" },
       subjectNoneOption: { en: "General / not sure", ms: "Umum / tidak pasti" },
-      promptLabel: { en: "What's the problem?", ms: "Apa masalahnya?" },
+      promptLabel: { en: "What are you stuck on?", ms: "Apa yang anda tak faham?" },
       promptPlaceholder: {
         en: "e.g. I don't understand how stoichiometry works, or there's no note yet for Chapter 6…",
         ms: "cth: Saya tak faham cara stoikiometri berfungsi, atau belum ada nota untuk Bab 6…"
       },
       thanksHeading: { en: "Got it.", ms: "Diterima." },
-      thanksText: { en: "Thanks for telling me — I read every one of these myself.", ms: "Terima kasih kerana beritahu saya — saya baca setiap satu sendiri." }
+      thanksText: { en: "Thanks, your question has been sent.", ms: "Terima kasih, soalan anda telah dihantar." }
     },
 
-    idea: {
-      cardTitle: { en: "Suggest something", ms: "Cadangkan sesuatu" },
-      cardDesc: {
-        en: "Want something added, built, or changed on this site or how things run? Drop it here.",
-        ms: "Nak sesuatu ditambah, dibina, atau diubah di laman ini atau cara sesuatu dijalankan? Letakkan di sini."
-      },
-      cardCta: { en: "Suggest it", ms: "Cadangkan" },
-      formHeading: { en: "Suggest something", ms: "Cadangkan sesuatu" },
-      formIntro: {
-        en: "“I want X done,” “I think X is needed,” “I think X should change to Y” — whatever it is, say it here.",
-        ms: "“Saya nak X dibuat,” “Saya rasa X diperlukan,” “Saya rasa X patut ditukar kepada Y” — apa sahaja, beritahu di sini."
-      },
-      promptLabel: { en: "What's the idea?", ms: "Apakah cadangannya?" },
-      promptPlaceholder: {
-        en: "e.g. I think there should be past-year papers for Chapter 6, or the notes page needs a dark mode toggle…",
-        ms: "cth: Saya rasa patut ada kertas tahun lepas untuk Bab 6, atau halaman nota perlukan suis mod gelap…"
-      },
-      thanksHeading: { en: "Got it.", ms: "Diterima." },
-      thanksText: { en: "Thanks for the suggestion — I read every one of these myself.", ms: "Terima kasih atas cadangan — saya baca setiap satu sendiri." }
-    },
-
-    contactLabel: { en: "Want a reply? Leave a way to reach you (optional)", ms: "Nak balasan? Tinggalkan cara untuk hubungi anda (pilihan)" },
-    contactPlaceholder: { en: "email, phone, whatever's easiest — leave blank to stay anonymous", ms: "e-mel, telefon, atau apa-apa cara — biarkan kosong untuk kekal tanpa nama" },
+    contactLabel: { en: "Want a reply? Leave your email or phone number (optional)", ms: "Nak balasan? Tinggalkan e-mel atau nombor telefon (pilihan)" },
+    contactPlaceholder: { en: "email or phone number", ms: "e-mel atau nombor telefon" },
 
     submitLabel: { en: "Send", ms: "Hantar" },
     sendingLabel: { en: "Sending…", ms: "Menghantar…" },
